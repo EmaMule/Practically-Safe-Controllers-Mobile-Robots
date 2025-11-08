@@ -1,0 +1,4 @@
+qpsolvers[open_source_solvers]
+numpy
+matplotlib
+ffmpeg

@@ -1,0 +1,42 @@
+Interesting configurations:
+0.0 13.88844356 347.20000067 -> event-triggered does not trigger with this configuration, interesting
+0.0 13.8884 347.2
+python main.py --Ts 0.01 --t_end 100 --gamma 10 -x0 0.0 13.88 346.77792
+
+
+
+configuration in which the event-based controller depending on the sampling frequency of the robot, may
+trigger slightly after the violation (so with a slight delay). With higher frequencies instead it triggers
+more closely and results in no violation.
+python main.py --Hz 2 3 4 5 10 20 --t_end 40 --gamma 1 --x0 0.0 13.885 347.027805
+
+
+lower gamma (or c) corresponds to a safer behaviour. even in case of a lower frequencies the robot manages
+to not violate the safety condition, but at the cost of suboptimal performances.
+python main.py --Hz 2 3 4 5 10 20 --t_end 40 --gamma 1 --x0 0.0 13.885 347.027805 --c 1
+
+
+in this case we see that starting from far away seems to provoke a behaviour with increasing event frequency.
+it seems to not be the case. it's just that we need to reach a point where h is small enough for the robustness
+term to be "significant".
+python main.py --Hz 20 --t_end 100 --gamma 0.1 --x0 0.0 2.0 300.0 --c 1
+
+
+Idea for dynamic_gamma: start with a low value and make it increase (exponentially) towards a maximum gamma.
+When it reaches a violation (of a stricter condtion, for now we use barrier_condition_violated) we recognize
+it and make it slower.
+Additionally we "remember" the gamma that reached the violation and put it as a new "ceiling" for the rest of
+the simulation, in order to not going back to that violation.
+Problem: for now we could still have violations of the safe set (meaning h < 0) when we have the first oscillation
+
+Other considerations:
+-) how much to decrease the new maximum gamma with respect to the one causing violations?
+-) how much fast to update the current gamma? (i.e. value for beta)
+-) how much we want to go down when we have a violation
+-) how can we make it safer, in the sense we stop before having h < 0
+-) (we don't have guarantees that it won't violate h < 0?)
+
+
+
+configuration used for experimenting different gammas:
+python main.py --Hz 20 --controller_type fixed_time --epsilon 100 --dynamic_gamma --gamma_range 0.1 1 --x0 0.0 13.88 646.77

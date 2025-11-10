@@ -2,8 +2,6 @@
 
 Project developed for the course of "Autonomous and Mobile Robotics" during the MSc in Artificial Intelligence and Robotics at Sapienza University of Rome, A.Y. 2024-2025.
 
-Project developed for the course of "Robot Programming" during the MSc in Artificial Intelligence and Robotics at Sapienza University of Rome, A.Y. 2023-2024.
-
 ## Abstract
 
 Safety-critical systems require robust control strategies to prevent violations,
